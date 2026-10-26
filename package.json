@@ -37,7 +37,7 @@
   "devDependencies": {
     "@ndp-software/lit-md": "^0.5.4",
     "@type-challenges/utils": "^0.1.1",
-    "@types/jsdom": "^27",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^25",
     "chai": "^6.2",
     "concurrently": "^9.2.1",
@@ -47,7 +47,5 @@
     "nodemon": "*",
     "rimraf": "^6",
     "typescript": "^5"
-  },
-  "dependencies": {
   }
 }
