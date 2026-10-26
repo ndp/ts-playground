@@ -38,7 +38,7 @@
     "@ndp-software/lit-md": "^0.5.4",
     "@type-challenges/utils": "^0.1.1",
     "@types/jsdom": "^30.0.0",
-    "@types/node": "^25",
+    "@types/node": "^26.6.5",
     "chai": "^6.2",
     "concurrently": "^9.2.1",
     "esbuild": "^0.27.3",
