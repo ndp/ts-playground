@@ -35,6 +35,8 @@
   "author": "Andrew Peterson",
   "license": "ISC",
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
     "@ndp-software/lit-md": "^0.5.4",
     "@type-challenges/utils": "^0.1.1",
     "@types/jsdom": "^30.0.0",
