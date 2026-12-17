@@ -6,12 +6,13 @@ export function createWorkMachine() {
     .addState('working')
     .addState('stuck')
     .addState('ending')
-    .addTransition('start', 'beginning', 'working')
-    .addTransition('found', 'working', 'working')
-    .addTransition('stuck', 'working', 'stuck')
-    .addTransition('end', 'working', 'ending')
-    .addTransition('found', 'stuck', 'working')
-    .addTransition('end', 'stuck', 'ending')
+    .addTransition({event: 'start', from: 'beginning', to: 'working'})
+    .addTransition({event: 'found', from: 'working', to: 'working'})
+    .addTransition({event: 'stuck', from: 'working', to: 'stuck'})
+    .addTransition({event: 'end', from: 'working', to: 'ending'})
+    .addTransition({event: 'found', from: 'stuck', to: 'working'})
+    .addTransition({event: 'end', from: 'stuck', to: 'ending'})
+    .addFinalState('ending')
     .build('beginning')
 }
 
@@ -20,15 +21,18 @@ export function runWorkMachineExample() {
 
   return [
     machine.state,
-    machine.nextState('start'),
-    machine.nextState('stuck'),
-    machine.nextState('found'),
-    machine.nextState('end'),
+    machine.onEvent('start'),
+    machine.onEvent('stuck'),
+    machine.onEvent('found'),
+    machine.onEvent('end'),
   ]
 }
 
 const duplicateStateExample = defineStateMachine()
   .addState('beginning')
   .addState('working')
-// @ts-expect-error A state can only be added once.
-duplicateStateExample.addState('working')
+
+if (false) {
+  // @ts-expect-error A state can only be added once.
+  duplicateStateExample.addState('working')
+}
